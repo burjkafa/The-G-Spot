@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The G Spot - Destinatia finala unde designul nonconformist intalneste luxul relaxat.">
+    <meta name="theme-color" content="#d400ff">
+    
+    <meta property="og:title" content="The G Spot | Concept Premium">
+    <meta property="og:description" content="Destinatia finala unde designul nonconformist intalneste luxul relaxat.">
+    <meta property="og:type" content="website">
+    
+    <title>The G Spot | Concept Premium</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --bg-card: rgba(20, 20, 25, 0.6);
+            --accent-purple: #d400ff;
+            --accent-purple-light: #e066ff;
+            --silver: #c0c0c0;
+            --gold: #ffd700;
+            --platinum: #e5e4e2;
+            --diamond: #b9f2ff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --text-main: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.9);
+            --radius: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(212, 0, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(212, 0, 255, 0.1) 0%, transparent 50%),
+                var(--bg-dark);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1.5rem;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            text-align: center;
+            text-shadow: 0 0 30px rgba(212, 0, 255, 0.5);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-title);
+            line-height: 1.2;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .section-header {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+        }
+
+        h2 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            color: var(--accent-purple);
+            text-shadow: 0 0 30px rgba(212, 0, 255, 0.6);
+        }
+
+        .sub-text {
+            color: var(--text-main);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .expandable-section {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            padding: 0 1rem;
+        }
+
+        .expand-btn {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(212, 0, 255, 0.2), rgba(212, 0, 255, 0.05));
+            border: 1px solid rgba(212, 0, 255, 0.3);
+            color: var(--text-main);
+            padding: 1.5rem 2rem;
+            border-radius: var(--radius);
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .expand-btn:hover {
+            background: linear-gradient(135deg, rgba(212, 0, 255, 0.3), rgba(212, 0, 255, 0.1));
+            border-color: var(--accent-purple);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 0, 255, 0.3);
+        }
+
+        .expand-icon {
+            font-family: var(--font-body);
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--accent-purple);
+            transition: transform 0.3s ease;
+        }
+
+        .expand-btn.active .expand-icon {
+            transform: rotate(45deg);
+        }
+
+        .expand-content {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0 0 var(--radius) var(--radius);
+            margin-top: -5px;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .expand-content.show {
+            display: block;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .expand-inner { padding: 2.5rem; }
+
+        .concept-intro {
+            font-family: var(--font-body);
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .pillars-grid { display: grid; gap: 2rem; }
+
+        .pillar-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--accent-purple);
+            padding: 1.75rem;
+            border-radius: 0 16px 16px 0;
+            transition: var(--transition);
+        }
+
+        .pillar-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(8px);
+            box-shadow: 0 5px 20px rgba(212, 0, 255, 0.1);
+        }
+
+        .pillar-title {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--accent-purple);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            letter-spacing: 2px;
+        }
+
+        .pillar-text {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .concept-footer {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .concept-footer h4 {
+            font-family: var(--font-title);
+            color: var(--accent-purple);
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: 2px;
+        }
+
+        .concept-footer p {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .feedback-section {
+            background: linear-gradient(to bottom, rgba(212, 0, 255, 0.1), transparent);
+            padding: 5rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feedback-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, var(--accent-purple), #9d00ff);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 1.25rem 2.5rem;
+            border-radius: 50px;
+            font-family: var(--font-title);
+            font-weight: 500;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 0 10px 30px rgba(212, 0, 255, 0.4);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            margin-top: 1.5rem;
+        }
+
+        .feedback-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 0, 255, 0.6);
+        }
+
+        .membership-section {
+            padding: 2rem 1rem 5rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .cards-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (min-width: 1280px) {
+            .cards-grid { grid-template-columns: repeat(5, 1fr); }
+        }
+
+        .card {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 2.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            transition: height 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .card:hover::before { height: 6px; }
+
+        .card.ohg::before { background: var(--text-secondary); }
+        .card.silver::before { background: linear-gradient(90deg, var(--silver), #e8e8e8); }
+        .card.golden::before { background: linear-gradient(90deg, var(--gold), #ffed4e); }
+        .card.platinum::before { background: linear-gradient(90deg, var(--platinum), #ffffff); }
+        .card.diamond::before { 
+            background: linear-gradient(90deg, var(--diamond), #ffffff);
+            box-shadow: 0 0 20px rgba(185, 242, 255, 0.5);
+        }
+
+        .card-header { margin-bottom: 1.5rem; }
+
+        .tier-name {
+            font-family: var(--font-title);
+            font-size: clamp(1.75rem, 4vw, 2.2rem);
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        .card.ohg .tier-name { color: var(--text-main); }
+        .card.silver .tier-name { color: var(--silver); text-shadow: 0 0 15px rgba(192, 192, 192, 0.5); }
+        .card.golden .tier-name { color: var(--gold); text-shadow: 0 0 15px rgba(255, 215, 0, 0.5); }
+        .card.platinum .tier-name { color: var(--platinum); text-shadow: 0 0 15px rgba(229, 228, 226, 0.5); }
+        .card.diamond .tier-name { 
+            color: var(--diamond); 
+            text-shadow: 0 0 20px rgba(185, 242, 255, 0.6);
+        }
+
+        .price-container { margin-bottom: 0.5rem; }
+
+        .price-monthly {
+            font-family: var(--font-body);
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            font-weight: 700;
+            display: block;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .price-annual {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .benefits-list {
+            list-style: none;
+            flex-grow: 1;
+            margin: 1.5rem 0;
+        }
+
+        .benefits-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .benefits-list li:last-child { border-bottom: none; }
+
+        .check-icon {
+            color: var(--accent-purple);
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .card.silver .check-icon { color: var(--silver); }
+        .card.golden .check-icon { color: var(--gold); }
+        .card.platinum .check-icon { color: var(--platinum); }
+        .card.diamond .check-icon { color: var(--diamond); }
+
+        .coming-soon {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .coming-soon-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .coming-soon-text {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        footer {
+            padding: 3rem 1rem;
+            text-align: center;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <nav>
+        <div class="logo">THE G SPOT</div>
+    </nav>
+
+    <main>
+        <section class="section-header" style="padding-bottom: 1rem;">
+            <h2>Cine <span class="highlight">suntem?</span></h2>
+        </section>
+        
+        <div class="expandable-section">
+            <button class="expand-btn" onclick="toggleExpand(this)">
+                <span>Conceptul "The G Spot"</span>
+                <span class="expand-icon">+</span>
+            </button>
+            <div class="expand-content" id="conceptBox">
+                <div class="expand-inner">
+                    <p class="concept-intro">
+                        The G Spot nu este doar o locatie, ci destinatia finala unde designul nonconformist intalneste luxul relaxat. Am creat un spatiu senzorial, gandit special pentru cei care cauta o evadare exclusivista din cotidian.
+                    </p>
+                    
+                    <div class="pillars-grid">
+                        <div class="pillar-item">
+                            <div class="pillar-title">Private Lounges & Discretie</div>
+                            <p class="pillar-text">
+                                Pentru momentele care necesita intimitate, zonele noastre de relaxare private ofera un refugiu de lux. Cabine configurate pentru confort maxim, servicii personalizate si o atmosfera sigura, departe de ochii curiosilor.
+                            </p>
+                        </div>
+                        
+                        <div class="pillar-item">
+                            <div class="pillar-title">Senzorialitate si Mixologie</div>
+                            <p class="pillar-text">
+                                Fiecare detaliu, de la iluminatul cu accente de neon pana la texturile materialelor, este ales sa stimuleze simturile. Barul nostru central transforma fiecare bautura intr-o experienta vizuala si gustativa unica.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-footer">
+                        <h4>De ce "The G Spot"?</h4>
+                        <p>Pentru ca am gasit "the sweet spot" – punctul ideal unde distractia se intalneste cu siguranta, iar stilul modern cu ospitalitatea premium. Este locul unde esti liber sa fii tu insuti.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="feedback-section">
+            <div class="feedback-content">
+                <h2>Ajuta-ne cu <span class="highlight">parerea ta!</span></h2>
+                <p class="sub-text">Parerea ta este esentiala pentru a crea experienta perfecta la The G Spot. Dureaza doar 1 minut.</p>
+                
+                <a href="https://forms.gle/iJgDbJgwDiPYLedB9" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="feedback-btn">
+                    <span>Completeaza Formularul</span>
+                    <span>→</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="membership-section">
+            <div class="section-header">
+                <h2>Membership <span class="highlight">Levels</span></h2>
+                <p class="sub-text">Descopera nivelurile de membru care vor fi disponibile in curand la The G Spot.</p>
+            </div>
+            
+            <div class="cards-grid">
+                <article class="card ohg">
+                    <div class="card-header">
+                        <h3 class="tier-name">Oh G</h3>
+                        <div class="price-container">
+                            <span class="price-monthly">GRATUIT</span>
+                        </div>
+                    </div>
+                    <ul class="benefits-list">
+                        <li><span class="check-icon">✓</span> Rezervari: Standard</li>
+                        <li><span class="check-icon">✓</span> Acces Evenimente: Taxa standard</li>
+                        <li><span class="check-icon">✓</span> Multiplicator Puncte: x1</li>
+                    </ul>
+                </article>
+
+                <article class="card silver">
+                    <div class="card-header">
+                        <h3 class="tier-name">Silver</h3>
+                        <div class="price-container">
+                            <span class="price-monthly">49,99 RON<span style="font-size:0.6em; opacity:0.7;">/luna</span></span>
+                            <span class="price-annual">Anual: 499,99 RON</span>
+                        </div>
+                    </div>
+                    <ul class="benefits-list">
+                        <li><span class="check-icon">✓</span> Include Oh G + 1 Invitat</li>
+                        <li><span class="check-icon">✓</span> Consumatie minima redusa</li>
+                        <li><span class="check-icon">✓</span> Private Lounge: Limitat</li>
+                        <li><span class="check-icon">✓</span> 1 Bautura Gratuita / intrare</li>
+                    </ul>
+                </article>
+
+                <article class="card golden">
+                    <div class="card-header">
+                        <h3 class="tier-name">Golden</h3>
+                      <div class="price-container">
+                            <span class="price-monthly">99,99 RON<span style="font-size:0.6em; opacity:0.7;">/luna</span></span>
+                            <span class="price-annual">Anual: 999,99 RON</span>
+                        </div>
+                    </div>
+                    <ul class="benefits-list">
+                        <li><span class="check-icon">✓</span> Include Silver + 2 Invitati</li>
+                        <li><span class="check-icon">✓</span> Consumatie minima zona dedicata</li>
+                        <li><span class="check-icon">✓</span> Private Lounge: Garantat</li>
+                        <li><span class="check-icon">✓</span> 2 Bauturi Gratuite / intrare</li>
+                    </ul>
+                </article>
+
+                <article class="card platinum">
+                    <div class="card-header">
+                        <h3 class="tier-name">Platinum</h3>
+                        <div class="price-container">
+                            <span class="price-monthly">249,99 RON<span style="font-size:0.6em; opacity:0.7;">/luna</span></span>
+                            <span class="price-annual">Anual: 2499,99 RON</span>
+                        </div>
+                    </div>
+                    <ul class="benefits-list">
+                        <li><span class="check-icon">✓</span> Include Golden + 3 Invitati</li>
+                        <li><span class="check-icon">✓</span> Rezervare zona dedicata</li>
+                        <li><span class="check-icon">✓</span> Meniu Platinum | Fast-Pass</li>
+                        <li><span class="check-icon">✓</span> Multiplicator Puncte: x2</li>
+                    </ul>
+                </article>
+
+                <article class="card diamond">
+                    <div class="card-header">
+                        <h3 class="tier-name">Diamond</h3>
+                        <div class="price-container">
+                            <span class="price-monthly">1499,99 RON<span style="font-size:0.6em; opacity:0.7;">/luna</span></span>
+                            <span class="price-annual">Anual: 14999,99 RON</span>
+                        </div>
+                    </div>
+                    <ul class="benefits-list">
+                        <li><span class="check-icon">✓</span> Include Platinum + 5 Invitati</li>
+                        <li><span class="check-icon">✓</span> Lounge VIP Specific | Meniu Diamond</li>
+                        <li><span class="check-icon">✓</span> Fast-Pass | Dulap personalizat</li>
+                        <li><span class="check-icon">✓</span> Multiplicator Puncte: x3</li>
+                    </ul>
+                </article>
+            </div>
+
+            <div class="coming-soon">
+                <div class="coming-soon-icon">🔒</div>
+                <p class="coming-soon-text">Abonamentele vor fi disponibile in curand</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 THE G SPOT | Exclusivity Matters</p>
+    </footer>
+
+    <script>
+        function toggleExpand(btn) {
+            const content = document.getElementById('conceptBox');
+            btn.classList.toggle('active');
+            content.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
